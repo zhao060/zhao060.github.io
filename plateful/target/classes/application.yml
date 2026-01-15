@@ -1,0 +1,21 @@
+spring:
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/plateful?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root  # 你的MySQL用户名
+    password: 123456  # 你的MySQL密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  # JPA配置（自动创建数据库表）
+  jpa:
+    hibernate:
+      ddl-auto: update  # 开发时用update（表不存在创建，存在则更新），生产用none
+    show-sql: true  # 控制台打印SQL语句
+    properties:
+      hibernate:
+        format_sql: true  # 格式化SQL语句
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+# 服务器配置
+server:
+  port: 8081  # 项目运行端口
+  servlet:
+    context-path: /plateful  # 接口前缀（如http://localhost:8080/plateful/xxx）

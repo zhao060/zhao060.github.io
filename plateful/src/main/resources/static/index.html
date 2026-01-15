@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Plateful · 一人一盘，刚刚好</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .dish-card { border: 1px solid #eee; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        h1 { color: #e67e22; }
+    </style>
+</head>
+<body>
+<h1>Plateful · 一人食菜品推荐</h1>
+<div id="dishList" class="dish-list"></div>
+
+<script>
+    // 调用后端接口获取一人食菜品
+    fetch('http://localhost:8081/plateful/dish/single-meal')
+        .then(response => response.json())
+        .then(data => {
+            const dishList = document.getElementById('dishList');
+            if (data.length === 0) {
+                dishList.innerHTML = '<p>暂无一人食菜品，快去添加吧！</p>';
+                return;
+            }
+            // 渲染菜品列表
+            data.forEach(dish => {
+                const dishCard = document.createElement('div');
+                dishCard.className = 'dish-card';
+                dishCard.innerHTML = `
+                    <h3>${dish.name}</h3>
+                    <p>分类：${dish.category}</p>
+                    <p>热量：${dish.calorie} 大卡</p>
+                    <p>描述：${dish.description}</p>
+                    <p>制作步骤：${dish.steps}</p>
+                `;
+                dishList.appendChild(dishCard);
+            });
+        })
+        .catch(error => {
+            console.error('获取菜品失败：', error);
+            document.getElementById('dishList').innerHTML = '<p>获取菜品失败，请检查后端服务！</p>';
+        });
+</script>
+</body>
+</html>
